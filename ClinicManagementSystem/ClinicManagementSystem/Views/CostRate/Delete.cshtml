@@ -1,0 +1,46 @@
+﻿@model ClinicManagementSystem.Models.CostRate
+
+@{
+    ViewData["Title"] = "Delete Cost Rate";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Confirm Delete</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-warning"></i> Are you sure you want to delete this cost rate?
+                    </div>
+
+                    <dl class="row">
+                        <dt class="col-sm-4">Cost Code:</dt>
+                        <dd class="col-sm-8">@Model.CostCode</dd>
+
+                        <dt class="col-sm-4">Cost Name:</dt>
+                        <dd class="col-sm-8">@Model.CostName</dd>
+
+                        <dt class="col-sm-4">Amount:</dt>
+                        <dd class="col-sm-8">@Model.CostAmount.ToString("N0") MMK</dd>
+
+                        <dt class="col-sm-4">Type:</dt>
+                        <dd class="col-sm-8">@Model.CostType</dd>
+                    </dl>
+
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="ID" />
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Confirm Delete
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

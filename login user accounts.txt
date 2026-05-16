@@ -1,0 +1,7 @@
+username - password
+
+drmyat	 - dr123
+n_khin	 - nurse123
+admin	 - admin123
+op_aung	 - op123
+

@@ -1,0 +1,74 @@
+﻿@model ClinicManagementSystem.Models.Patient
+
+@{
+    ViewData["Title"] = "Patient Details";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-info text-white">
+            <h4><i class="fas fa-user"></i> Patient Details</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-4">Patient No:</dt>
+                        <dd class="col-sm-8">@Model.PatientNo</dd>
+
+                        <dt class="col-sm-4">Full Name:</dt>
+                        <dd class="col-sm-8">@Model.FullName</dd>
+
+                        <dt class="col-sm-4">Date of Birth:</dt>
+                        <dd class="col-sm-8">@(Model.DOB?.ToString("dd/MM/yyyy") ?? "N/A")</dd>
+
+                        <dt class="col-sm-4">Age:</dt>
+                        <dd class="col-sm-8">@Model.Age</dd>
+
+                        <dt class="col-sm-4">Sex:</dt>
+                        <dd class="col-sm-8">@(Model.Sex == "M" ? "Male" : Model.Sex == "F" ? "Female" : "Other")</dd>
+
+                        <dt class="col-sm-4">Blood Group:</dt>
+                        <dd class="col-sm-8">@(Model.BloodGroup ?? "N/A")</dd>
+                    </dl>
+                </div>
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-4">Father's Name:</dt>
+                        <dd class="col-sm-8">@(Model.FatherName ?? "N/A")</dd>
+
+                        <dt class="col-sm-4">Spouse's Name:</dt>
+                        <dd class="col-sm-8">@(Model.SpouseName ?? "N/A")</dd>
+
+                        <dt class="col-sm-4">Allergies:</dt>
+                        <dd class="col-sm-8">@(Model.Alergy ?? "None")</dd>
+
+                        <dt class="col-sm-4">Registered Since:</dt>
+                        <dd class="col-sm-8">@Model.RegisteredSince.ToString("dd/MM/yyyy HH:mm")</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <hr />
+
+            <h5><i class="fas fa-address-card"></i> Address Information</h5>
+            <div class="card bg-light">
+                <div class="card-body">
+                    <p class="mb-1"><strong>Street:</strong> @(Model.StreetName ?? "N/A")</p>
+                    <p class="mb-1"><strong>Block:</strong> @(Model.Block ?? "N/A")</p>
+                    <p class="mb-1"><strong>Township:</strong> @(Model.Township ?? "N/A")</p>
+                    <p class="mb-0"><strong>City:</strong> @(Model.City ?? "N/A")</p>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <a asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-warning">
+                    <i class="fas fa-edit"></i> Edit
+                </a>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

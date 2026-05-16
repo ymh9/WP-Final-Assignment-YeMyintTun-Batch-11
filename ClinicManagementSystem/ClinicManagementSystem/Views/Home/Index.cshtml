@@ -1,0 +1,65 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    var userRole = ViewBag.UserRole as string ?? User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value;
+    var userName = ViewBag.UserName as string ?? User.FindFirst("FullName")?.Value ?? User.Identity?.Name;
+}
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h3>Welcome, @userName!</h3>
+                        <span>Role: @userRole</span>
+                    </div>
+                    <div class="card-body">
+                        @if (userRole == "Admin")
+                        {
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="card text-white bg-dark mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">👥 User Management</h5>
+                                            <p class="card-text">Manage system users and roles</p>
+                                            <a href="#" class="btn btn-light">Go</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card text-white bg-info mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">🏥 Cost Rates</h5>
+                                            <p class="card-text">Manage service costs and billing rates</p>
+                                            <a href="#" class="btn btn-light">Go</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card text-white bg-success mb-3">
+                                        <div class="card-body">
+                                            <h5 class="card-title">📊 Reports</h5>
+                                            <p class="card-text">View financial and operational reports</p>
+                                            <a href="#" class="btn btn-light">Go</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                      
+              
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="container mt-4">
+        <div class="alert alert-danger">
+            You are not logged in. Please <a href="@Url.Action("Login", "Account")">login here</a>.
+        </div>
+    </div>
+}

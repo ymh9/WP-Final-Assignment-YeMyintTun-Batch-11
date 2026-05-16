@@ -1,0 +1,53 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Info</title>
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        .success { color: green; }
+        .error { color: red; }
+        pre { background: #f0f0f0; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Login Debug Information</h1>
+    
+    <h2>Test MD5 Hash:</h2>
+    <pre>
+Input "nurse123" MD5: @ViewBag.TestHash
+    </pre>
+
+    <h2>Users in Database:</h2>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>ID</th>
+            <th>UserCode</th>
+            <th>Password Hash</th>
+            <th>Expected Hash (nurse123)</th>
+            <th>Match?</th>
+        </tr>
+        @foreach (var user in ViewBag.Users)
+        {
+            <tr>
+                <td>@user.ID</td>
+                <td>@user.UserCode</td>
+                <td>@user.Password</td>
+                <td>4b814b074ed2b961a8a7d492fc8b5f88</td>
+                <td class="@(user.Password == "4b814b074ed2b961a8a7d492fc8b5f88" ? "success" : "error")">
+                    @(user.Password == "4b814b074ed2b961a8a7d492fc8b5f88" ? "✓" : "✗")
+                </td>
+            </tr>
+        }
+    </table>
+
+    <h2>Test Login:</h2>
+    <form method="post" action="@Url.Action("Login", "Account")">
+        <input type="text" name="Username" placeholder="Username" />
+        <input type="password" name="Password" placeholder="Password" />
+        <button type="submit">Login</button>
+    </form>
+</body>
+</html>

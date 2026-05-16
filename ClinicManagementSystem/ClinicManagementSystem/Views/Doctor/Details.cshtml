@@ -1,0 +1,54 @@
+﻿@model ClinicManagementSystem.Models.DoctorViewModel
+
+@{
+    ViewData["Title"] = "Doctor Details";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h4><i class="fas fa-user-md"></i> Doctor Details</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-4">Doctor ID:</dt>
+                        <dd class="col-sm-8">@Model.PersonNo</dd>
+
+                        <dt class="col-sm-4">Full Name:</dt>
+                        <dd class="col-sm-8">Dr. @Model.FullName</dd>
+
+                        <dt class="col-sm-4">Qualification:</dt>
+                        <dd class="col-sm-8">@(Model.Qualification ?? "N/A")</dd>
+
+                        <dt class="col-sm-4">Specialization:</dt>
+                        <dd class="col-sm-8">@(Model.Specializing ?? "General Medicine")</dd>
+                    </dl>
+                </div>
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-4">Address:</dt>
+                        <dd class="col-sm-8">
+                            @Model.StreetName<br />
+                            @Model.Block<br />
+                            @Model.Township<br />
+                            @Model.City
+                        </dd>
+
+                        <dt class="col-sm-4">Registered Since:</dt>
+                        <dd class="col-sm-8">@Model.RegisteredSince.ToString("dd/MM/yyyy")</dd>
+                    </dl>
+                </div>
+            </div>
+            
+            <hr />
+            
+            <div class="mt-3">
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
